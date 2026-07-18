@@ -1,0 +1,51 @@
+[
+  {
+    "id": 1783955754233,
+    "name": "Taskalfa 3510i",
+    "category": "Photocopier",
+    "brand": "",
+    "condition": "Brand New",
+    "regularPrice": "90000",
+    "sellingPrice": "86000",
+    "stock": "In Stock",
+    "description": "it has four trays."
+  },
+  {
+    "id": 1783955855371,
+    "name": "",
+    "category": "Photocopier",
+    "brand": "",
+    "condition": "Brand New",
+    "regularPrice": "92000",
+    "sellingPrice": "88000",
+    "stock": "In Stock",
+    "description": ""
+  },
+  {
+    "id": 1784106708074,
+    "name": "Taskalfa 3510i",
+    "category": "Photocopier",
+    "brand": "Kyocera",
+    "condition": "Brand New",
+    "regularPrice": "90000",
+    "sellingPrice": "88000",
+    "stock": "In Stock",
+    "description": "",
+    "images": [
+      "1784335674964-kyocera-taskalfa-3510i-multifunction-printer-250x250.webp",
+      "1784335674965-ChatGPT Image Jul 18, 2026, 12_31_50 AM.png"
+    ]
+  },
+  {
+    "id": 1784330877533,
+    "name": "",
+    "category": "Photocopier",
+    "brand": "ricoh",
+    "condition": "Brand New",
+    "regularPrice": "55000",
+    "sellingPrice": "52000",
+    "stock": "In Stock",
+    "description": "",
+    "images": []
+  }
+]

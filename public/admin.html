@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaylorMade Solutions - Admin Dashboard</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+
+        <h2>TaylorMade</h2>
+
+        <ul>
+            <ul>
+
+<li id="productsTab" class="active">
+
+    <i class="fa-solid fa-box"></i>
+    Products
+
+</li>
+
+
+<li id="dashboardTab">
+
+    <i class="fa-solid fa-chart-line"></i>
+    Dashboard
+
+</li>
+
+
+<li id="settingsTab">
+
+    <i class="fa-solid fa-gear"></i>
+    Settings
+
+</li>
+
+</ul>
+
+        </ul>
+
+    </aside>
+
+    <main class="content">
+
+       <header>
+
+<div>
+
+<h1>Product Management</h1>
+
+<p>Manage your photocopiers and refrigerators.</p>
+
+</div>
+
+<button id="logoutBtn" class="logout-btn">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Logout
+
+</button>
+
+</header>
+
+<!-- Dashboard Section -->
+
+<section class="dashboard-section" id="dashboardSection" style="display:none;">
+
+    <h2>Dashboard Overview</h2>
+
+
+    <div class="stats-container">
+
+
+        <div class="stat-card">
+
+            <i class="fa-solid fa-box"></i>
+
+            <h3>Total Products</h3>
+
+            <p id="totalProducts">0</p>
+
+        </div>
+
+
+
+        <div class="stat-card">
+
+            <i class="fa-solid fa-check"></i>
+
+            <h3>In Stock</h3>
+
+            <p id="inStockProducts">0</p>
+
+        </div>
+
+
+
+        <div class="stat-card">
+
+            <i class="fa-solid fa-ban"></i>
+
+            <h3>Out of Stock</h3>
+
+            <p id="outStockProducts">0</p>
+
+        </div>
+
+
+
+        <div class="stat-card">
+
+            <i class="fa-solid fa-layer-group"></i>
+
+            <h3>Categories</h3>
+
+            <p id="totalCategories">0</p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+        <section class="product-form">
+
+            <h2>Add New Product</h2>
+
+            <form id="productForm">
+
+                <div class="grid">
+
+    <input 
+    id="name"
+    type="text" 
+    placeholder="Product Name">
+
+    <select id="category">
+        <option>Photocopier</option>
+        <option>Refrigerator</option>
+        <option>Spare Parts</option>
+        <option>Toners</option>
+    </select>
+
+    <input 
+    id="brand"
+    type="text" 
+    placeholder="Brand">
+
+    <select id="condition">
+        <option>Brand New</option>
+        <option>Refurbished</option>
+        <option>Used</option>
+    </select>
+
+    <input 
+    id="regularPrice"
+    type="number" 
+    placeholder="Regular Price">
+
+    <input 
+    id="sellingPrice"
+    type="number" 
+    placeholder="Selling Price">
+
+    <select id="stock">
+        <option>In Stock</option>
+        <option>Out of Stock</option>
+    </select>
+
+    <input 
+    id="images"
+    type="file" 
+    multiple>
+
+</div>
+
+                <textarea 
+id="description"
+placeholder="Product Description"></textarea>
+
+                <button type="submit">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    Save Product
+                </button>
+
+            </form>
+
+        </section>
+
+        <section class="settings-section" id="settingsSection" style="display:none;">
+
+    <h2>Website Settings</h2>
+
+    <form id="settingsForm">
+
+<div class="settings-card">
+
+<h3>
+<i class="fa-solid fa-globe"></i>
+Website Settings
+</h3>
+
+         <label>Company Logo</label>
+
+<input
+id="logo"
+type="file"
+accept="image/*">
+
+<img id="logoPreview" style="width:120px; margin-top:10px;">
+
+<label>Favicon</label>
+
+<input
+id="favicon"
+type="file"
+accept="image/*">
+
+
+<label>Hero Background Image</label>
+
+<input
+id="heroImage"
+type="file"
+accept="image/*">
+
+
+<input
+id="websiteTitle"
+type="text"
+placeholder="Website Title">
+
+
+<textarea
+id="metaDescription"
+placeholder="Meta Description"></textarea>
+
+        <input 
+        id="companyName"
+        type="text"
+        placeholder="Company Name">
+
+        <input 
+        id="phone"
+        type="text"
+        placeholder="Phone Number">
+
+        <input 
+        id="phone2"
+        type="text"
+        placeholder="Phone Number 2">
+
+        <input 
+        id="phone3"
+        type="text"
+        placeholder="Phone Number 3">
+
+        <input 
+        id="email"
+        type="email"
+        placeholder="Email Address">
+
+        <input 
+        id="address"
+        type="text"
+        placeholder="Business Address">
+
+        </div>
+
+
+        <div class="settings-card">
+
+<h3>
+<i class="fa-solid fa-share-nodes"></i>
+Social Media
+</h3>
+
+        <input 
+        id="facebook"
+        type="text"
+        placeholder="Facebook URL">
+
+        <input 
+        id="instagram"
+        type="text"
+        placeholder="Instagram URL">
+
+        <input 
+        id="tiktok"
+        type="text"
+        placeholder="TikTok URL">
+
+        <input 
+        id="youtube"
+        type="text"
+        placeholder="YouTube URL">
+
+        <input 
+        id="linkedin"
+        type="text"
+        placeholder="LinkedIn URL">
+
+        <input 
+        id="whatsapp"
+        type="text"
+        placeholder="WhatsApp Number">
+
+        </div>
+
+
+        <button type="submit">
+            <i class="fa-solid fa-save"></i>
+            Save Settings
+        </button>
+
+    </form>
+
+</section>
+
+        <section class="products-table">
+
+    <h2>Products</h2>
+
+    <input
+        type="text"
+        id="search"
+        placeholder="🔍 Search products..."
+    >
+
+    <div id="productsContainer"></div>
+
+</section>
+
+    </main>
+
+</div>
+
+
+<script src="admin.js"></script>
+
+
+</body>
+</html>

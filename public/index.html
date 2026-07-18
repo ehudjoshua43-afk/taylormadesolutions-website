@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TaylorMade Solutions | Photocopiers, Refrigerators & Spare Parts Kenya</title>
+
+<meta name="description" content="TaylorMade Solutions supplies quality photocopiers, refrigerators, genuine spare parts and toners across Kenya. Sales, installation, maintenance and repair services.">
+
+<meta name="keywords" content="photocopiers Kenya, refrigerators Kenya, Ricoh, Canon, Kyocera, Konica Minolta, toner, spare parts, printer repair, TaylorMade Solutions">
+
+<meta name="author" content="TaylorMade Solutions">
+
+<meta property="og:title" content="TaylorMade Solutions">
+
+<meta property="og:description" content="Quality Photocopiers, Refrigerators, Toners and Spare Parts in Kenya.">
+
+<meta property="og:type" content="website">
+
+<meta property="og:image" content="images/hero1.jpg">
+
+<meta property="og:locale" content="en_KE">
+
+<link id="favicon" rel="icon" href="favicon.ico">
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<header>
+
+<nav class="navbar">
+
+<div class="logo" id="websiteLogo">
+
+    <img id="companyLogo" src="" alt="TaylorMade Solutions Logo">
+
+    <h2>TaylorMade <span>Solutions</span></h2>
+
+</div>
+
+<div class="menu-toggle">
+
+    <i class="fas fa-bars"></i>
+
+</div>
+
+<ul class="nav-links">
+
+<li><a href="#home">Home</a></li>
+<li><a href="#products">Products</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#contact">Contact</a></li>
+
+</ul>
+
+</nav>
+
+</header>
+
+<section class="hero" id="home">
+
+<div class="hero-text">
+
+<h1>Quality Photocopiers & Refrigerators</h1>
+
+<p>
+
+TaylorMade Solutions supplies genuine photocopiers,
+
+refrigerators, spare parts and toners from trusted brands.
+
+Sales, installation, maintenance and repair services.
+
+</p>
+
+<a href="#contact" class="btn">Request a Quote</a>
+
+</div>
+
+<div class="hero-image">
+
+<img id="heroSlider" src="images/hero1.jpg" alt="TaylorMade Solutions">
+
+</div>
+
+</section>
+
+<section class="brands fade-in">
+
+<h2>Brands We Stock</h2>
+
+<div class="brand-list">
+
+    <div class="brand-card">
+        <img src="brands/canon.png" alt="Canon">
+    </div>
+
+    <div class="brand-card">
+        <img src="brands/ricoh.png" alt="Ricoh">
+    </div>
+
+    <div class="brand-card">
+        <img src="brands/kyocera.png" alt="Kyocera">
+    </div>
+
+    <div class="brand-card">
+        <img src="brands/konica.png" alt="Konica Minolta">
+    </div>
+
+    <div class="brand-card">
+        <img src="brands/sharp.png" alt="Sharp">
+    </div>
+
+    <div class="brand-card">
+        <img src="brands/samsung.png" alt="Samsung">
+    </div>
+
+    <div class="brand-card">
+        <img src="brands/lg.png" alt="LG">
+    </div>
+
+    <div class="brand-card">
+        <img src="brands/hisense.png" alt="Hisense">
+    </div>
+
+</div>
+</section>
+
+<section id="products" class="products fade-in">
+
+<h2>Our Products</h2>
+
+<input
+    type="text"
+    id="productSearch"
+    placeholder="🔍 Search products by name, brand or category">
+
+<select id="sortProducts">
+
+    <option value="newest">Newest</option>
+
+    <option value="priceLow">
+        Price: Low → High
+    </option>
+
+    <option value="priceHigh">
+        Price: High → Low
+    </option>
+
+    <option value="brandAZ">
+        Brand: A → Z
+    </option>
+
+    <option value="brandZA">
+        Brand: Z → A
+    </option>
+
+</select>
+
+<div class="category-buttons">
+
+<button onclick="filterProducts('All')">
+All
+</button>
+
+<button onclick="filterProducts('Photocopier')">
+Photocopiers
+</button>
+
+<button onclick="filterProducts('Refrigerator')">
+Refrigerators
+</button>
+
+<button onclick="filterProducts('Spare Parts')">
+Spare Parts
+</button>
+
+<button onclick="filterProducts('Toners')">
+Toners
+</button>
+
+</div>
+
+<div id="loadingSpinner" class="loading-spinner">
+    <div class="spinner"></div>
+    <p>Loading products...</p>
+</div>
+
+<div class="product-grid" id="websiteProducts">
+
+</div>
+
+</section>
+
+<section id="services" class="services fade-in">
+
+<h2>Our Services</h2>
+
+<div class="service-grid">
+
+<div class="service-card">
+
+<i class="fa-solid fa-truck"></i>
+
+<h3>Delivery</h3>
+
+<p>
+Fast and reliable delivery of photocopiers, refrigerators and spare parts.
+</p>
+
+</div>
+
+
+<div class="service-card">
+
+<i class="fa-solid fa-gears"></i>
+
+<h3>Installation</h3>
+
+<p>
+Professional setup and configuration of your equipment.
+</p>
+
+</div>
+
+
+<div class="service-card">
+
+<i class="fa-solid fa-screwdriver"></i>
+
+<h3>Repairs</h3>
+
+<p>
+Expert repair services for reliable machine performance.
+</p>
+
+</div>
+
+
+<div class="service-card">
+
+<i class="fa-solid fa-user-gear"></i>
+
+<h3>Maintenance</h3>
+
+<p>
+Regular servicing to keep your machines running smoothly.
+</p>
+
+</div>
+
+
+<div class="service-card">
+
+<i class="fa-solid fa-headset"></i>
+
+<h3>Technical Support</h3>
+
+<p>
+Professional assistance whenever you need technical help.
+</p>
+
+</div>
+
+
+<div class="service-card">
+
+<i class="fa-solid fa-store"></i>
+
+<h3>Sales</h3>
+
+<p>
+Quality machines, spare parts and toners from trusted brands.
+</p>
+
+</div>
+
+
+</div>
+
+
+</section>
+
+<section id="about" class="about fade-in">
+
+<h2>About TaylorMade Solutions</h2>
+
+<p>
+
+TaylorMade Solutions is a trusted supplier of quality
+
+photocopiers, refrigerators, genuine spare parts,
+
+toners and professional technical services.
+
+We pride ourselves on delivering reliable products,
+
+competitive prices and excellent customer service.
+
+</p>
+
+</section>
+
+<section id="contact" class="contact fade-in">
+
+<h2>Contact Us</h2>
+
+<div class="contact-container">
+
+<div class="contact-info">
+
+<p>
+<i class="fa-solid fa-location-dot"></i>
+<span id="websiteAddress"></span>
+</p>
+
+<p>
+<i class="fa-solid fa-phone"></i>
+<span id="websitePhone"></span>
+</p>
+
+<p>
+<i class="fa-solid fa-phone"></i>
+<span id="websitePhone2"></span>
+</p>
+
+<p>
+<i class="fa-solid fa-phone"></i>
+<span id="websitePhone3"></span>
+</p>
+
+<p>
+<i class="fa-solid fa-envelope"></i>
+<span id="websiteEmail"></span>
+</p>
+
+</div>
+
+<form>
+
+<input
+    type="text"
+    id="name"
+    name="name"
+    placeholder="Your Name"
+>
+
+<input
+    type="email"
+    id="email"
+    name="email"
+    placeholder="Email"
+>
+
+<textarea
+    id="message"
+    name="message"
+    placeholder="Your Message"
+></textarea>
+
+<button type="submit" class="btn">
+
+Send Message
+
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>
+© 2026 TaylorMade Solutions.
+All Rights Reserved.
+</p>
+
+
+<div class="social-links">
+
+<a id="facebookLink" target="_blank">
+<i class="fab fa-facebook"></i>
+</a>
+
+<a id="instagramLink" target="_blank">
+<i class="fab fa-instagram"></i>
+</a>
+
+<a id="tiktokLink" target="_blank">
+<i class="fab fa-tiktok"></i>
+</a>
+
+<a id="youtubeLink" target="_blank">
+<i class="fab fa-youtube"></i>
+</a>
+
+<a id="linkedinLink" target="_blank">
+<i class="fab fa-linkedin"></i>
+</a>
+
+</div>
+
+
+</footer>
+<a id="floatingWhatsApp"
+
+class="whatsapp">
+
+<i class="fab fa-whatsapp"></i>
+
+</a>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
