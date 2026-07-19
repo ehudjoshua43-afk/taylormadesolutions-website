@@ -18,19 +18,30 @@ body {
 /* Navigation */
 
 header {
-    background: #003b73;
     position: sticky;
     top: 0;
     z-index: 1000;
+
+    background: rgba(0, 59, 115, 0.82);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+
+    transition: all .35s ease;
 }
 
 .navbar {
     max-width: 1200px;
     margin: auto;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 10px 20px;
+
+    padding: 14px 20px;
+
+    transition: all .35s ease;
 }
 
 .logo h2 {
@@ -67,42 +78,83 @@ header {
 }
 
 .nav-links a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     color: white;
     text-decoration: none;
     font-weight: 500;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.nav-links a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-6px;
+    width:0;
+    height:3px;
+    background:#ffb703;
+    border-radius:20px;
+    transition:width .3s ease;
+}
+
+.nav-links a:hover::after{
+    width:100%;
+}
+
+.nav-links a:hover{
+    color:#ffb703;
+}
+
+.nav-links a i{
+    transition:.3s ease;
+}
+
+.nav-links a:hover i{
+    transform:translateY(-2px) scale(1.1);
+    color:#ffb703;
 }
 
 .nav-links a:hover {
     color: #ffb703;
 }
 
+.nav-links a.active{
+    color:#ffb703;
+}
+
+.nav-links a.active::after{
+    width:100%;
+}
+
+.nav-links a.active i{
+    color:#ffb703;
+}
+
 
 /* Hero Section */
 
 .hero {
-
     position: relative;
     overflow: hidden;
-
     display: flex;
     align-items: center;
     justify-content: space-between;
-
-    padding: 90px 8%;
-
+    padding: 80px 10%;
     color: white;
 
-background:
-linear-gradient(
-    rgba(0,29,61,0.82),
-    rgba(0,59,115,0.82)
-),
-url("images/hero-background.jpg");
+    background:
+    linear-gradient(
+        rgba(0,29,61,0.82),
+        rgba(0,59,115,0.82)
+    ),
+    url("images/hero-background.jpg");
 
-background-size: cover;
-background-position: center;
-background-repeat: no-repeat;
- 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 
@@ -189,6 +241,7 @@ background-repeat: no-repeat;
 
 .hero-text {
     width: 50%;
+    padding-left: 40px;
 }
 
 .hero-text h1 {
@@ -203,7 +256,15 @@ background-repeat: no-repeat;
 
 .hero-image {
     width: 40%;
-    height: 350px;
+    align-self: stretch;
+    display: flex;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
 }
 
 .hero-image img {
@@ -286,28 +347,158 @@ background-repeat: no-repeat;
     cursor: pointer;
 }
 
+/* =========================
+   Premium Hero Content
+========================= */
+
+.hero-tag{
+    display:inline-block;
+    background:rgba(255,183,3,.15);
+    color:#ffb703;
+    border:1px solid rgba(255,183,3,.4);
+    padding:8px 18px;
+    border-radius:30px;
+    font-size:14px;
+    font-weight:600;
+    margin-bottom:20px;
+}
+
+.hero-text h1{
+    font-size:56px;
+    line-height:1.15;
+    margin-bottom:20px;
+    animation:heroFadeUp .8s ease;
+}
+
+.hero-text p{
+    font-size:18px;
+    color:#f1f5f9;
+    max-width:650px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+    margin-top:35px;
+}
+
+.btn-outline{
+    background:transparent;
+    color:white;
+    border:2px solid rgba(255,255,255,.5);
+}
+
+.btn-outline:hover{
+    background:#25D366;
+    border-color:#25D366;
+    color:white;
+}
+
+.hero-buttons .btn{
+    transition:.35s;
+}
+
+.hero-buttons .btn:hover{
+    transform:translateY(-4px);
+    box-shadow:0 15px 30px rgba(0,0,0,.25);
+}
+
+.hero-badges{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-top:40px;
+}
+
+.badge{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:12px 18px;
+    border-radius:40px;
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(12px);
+    color:white;
+    font-weight:500;
+    border:1px solid rgba(255,255,255,.15);
+    transition:all .35s ease;
+    cursor:default;
+}
+
+.badge:hover{
+    transform:translateY(-6px);
+    background:rgba(255,255,255,.22);
+    box-shadow:0 12px 25px rgba(0,0,0,.25);
+}
+
+.hero-badges .badge:hover i{
+    color:#25D366 !important;
+    transform:scale(1.15);
+}
+
+.hero-badges .badge i{
+    color:#ffb703;
+    transition:all .35s ease;
+}
+
+.badge i{
+    color:#ffb703;
+}
+
+@keyframes heroFadeUp{
+    from{
+        opacity:0;
+        transform:translateY(35px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media(max-width:900px){
+
+    .hero-text h1{
+        font-size:38px;
+    }
+
+    .hero-buttons{
+        justify-content:center;
+    }
+
+    .hero-badges{
+        justify-content:center;
+    }
+
+}
+
 
 /* Brands */
 
 .brands {
     text-align: center;
-    padding: 50px 10%;
-}
+    min-height: 780px;
+    padding: 120px 10%;
+    margin-top: 5px;
 
-/* Sections */
+    background-color: black;
 
-.products,
-.services,
-.about,
-.contact {
-    padding: 70px 8%;
-}
+    background-image: linear-gradient(
+        rgba(0,0,0,0.10),
+        rgba(0,0,0,0.10)
+    ),
+    url("images/brands-background.jpg");
 
-section h2 {
-    text-align: center;
-    color: #003b73;
-    font-size: 32px;
-    margin-bottom: 40px;
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 
@@ -345,6 +536,12 @@ section h2 {
 
 /* Services */
 
+.services h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #003b73;
+}
+
 .service-grid {
     display: grid;
     grid-template-columns: repeat(6,1fr);
@@ -358,12 +555,13 @@ section h2 {
     margin-bottom: 15px;
 }
 
-
 /* About */
 
 .about {
     background: #f5f8fc;
     text-align: center;
+    margin-top: 70px;
+    margin-bottom: 30px;
 }
 
 .about p {
@@ -374,6 +572,14 @@ section h2 {
 
 
 /* Contact */
+
+.products {
+    padding: 70px 8%;
+}
+
+.contact {
+    padding: 10px 8% 120px;
+}
 
 .contact-container {
     display: flex;
@@ -484,9 +690,11 @@ footer {
     }
 
     .nav-links a{
-        display:block;
-        padding:18px;
-    }
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:18px;
+}
 
     .product-grid{
         grid-template-columns:1fr;
@@ -1714,6 +1922,123 @@ footer {
         text-align:center;
         margin-top:10px;
 
+    }
+
+}
+
+
+/* About Section */
+
+.about-container {
+    position: relative;
+    min-height: 500px;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.about-image {
+    width: 100%;
+    height: 100%;
+}
+
+.about-image img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    display: block;
+}
+
+.about-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 80%;
+    text-align: center;
+
+    color: white;
+
+    background: rgba(0,0,0,0.55);
+    padding: 40px;
+    border-radius: 15px;
+}
+
+.about-text h2 {
+    color: white;
+    text-align: center;
+}
+
+.about-text p {
+    line-height: 1.8;
+}
+
+/* Section Headings */
+
+.products h2,
+.services h2,
+.about h2,
+.contact h2 {
+    text-align: center;
+    color: #003b73;
+    font-size: 36px;
+    margin-bottom: 40px;
+    font-weight: 700;
+}
+
+.about-text h2 {
+    color: white;
+}
+
+/* =========================
+   Mobile About Section
+========================= */
+
+@media (max-width:900px){
+
+    .about-container{
+        display:flex;
+        flex-direction:column;
+        min-height:auto;
+    }
+
+    .about-image{
+        width:100%;
+        height:auto;
+    }
+
+    .about-image img{
+        width:100%;
+        height:280px;
+        object-fit:cover;
+        display:block;
+    }
+
+    .about-text{
+        position:static;
+        transform:none;
+        width:100%;
+        border-radius:0;
+        padding:30px 20px;
+        background:#003b73;
+    }
+
+    .about-text h2{
+        color:white;
+    }
+}
+
+/* =========================
+   Mobile Brands Section
+========================= */
+
+@media (max-width:900px){
+
+    .brands{
+        min-height:350px;
+        padding:60px 20px;
+        background-size:cover;
+        background-position:center;
     }
 
 }

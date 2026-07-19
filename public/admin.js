@@ -422,46 +422,67 @@ if(logoutBtn){
 
 function updateDashboard(){
 
-    const total =
-    document.getElementById("totalProducts");
-
-    const inStock =
-    document.getElementById("inStockProducts");
-
-    const outStock =
-    document.getElementById("outStockProducts");
-
-    const categories =
-    document.getElementById("totalCategories");
+    const total = document.getElementById("totalProducts");
+    const inStock = document.getElementById("inStockProducts");
+    const outStock = document.getElementById("outStockProducts");
+    const categories = document.getElementById("totalCategories");
+    const inventory = document.getElementById("inventoryValue");
 
 
-    if(!total) return;
+    if(total){
+
+        total.textContent = allProducts.length;
+
+    }
 
 
-    total.textContent = allProducts.length;
+    if(inStock){
+
+        inStock.textContent =
+        allProducts.filter(product =>
+            product.stock === "In Stock"
+        ).length;
+
+    }
 
 
-    inStock.textContent =
-    allProducts.filter(product =>
-        product.stock === "In Stock"
-    ).length;
+    if(outStock){
+
+        outStock.textContent =
+        allProducts.filter(product =>
+            product.stock === "Out of Stock"
+        ).length;
+
+    }
 
 
-    outStock.textContent =
-    allProducts.filter(product =>
-        product.stock === "Out of Stock"
-    ).length;
+    if(categories){
+
+        const uniqueCategories =
+        [...new Set(
+            allProducts.map(product =>
+                product.category
+            )
+        )];
+
+        categories.textContent =
+        uniqueCategories.length;
+
+    }
 
 
-    const uniqueCategories =
-    [...new Set(
-        allProducts.map(product =>
-            product.category
-        )
-    )];
+    if(inventory){
+
+        const totalValue = allProducts.reduce((total, product) => {
+
+            return total + Number(product.sellingPrice || 0);
+
+        },0);
 
 
-    categories.textContent =
-    uniqueCategories.length;
+        inventory.textContent =
+        "KSh " + totalValue.toLocaleString();
+
+    }
 
 }

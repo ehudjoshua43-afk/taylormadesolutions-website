@@ -148,11 +148,16 @@ window.whatsappNumber = settings.whatsapp || "254718613858";
 
 const floatingWhatsApp = document.getElementById("floatingWhatsApp");
 
-if(floatingWhatsApp){
+if (floatingWhatsApp) {
+    floatingWhatsApp.href = `https://wa.me/${window.whatsappNumber}`;
+}
 
-    floatingWhatsApp.href =
-    `https://wa.me/${window.whatsappNumber}`;
+// Update Hero WhatsApp button
 
+const heroWhatsappBtn = document.getElementById("heroWhatsappBtn");
+
+if (heroWhatsappBtn) {
+    heroWhatsappBtn.href = `https://wa.me/${window.whatsappNumber}`;
 }
 
 // Social media links
@@ -485,3 +490,68 @@ if(heroSlider){
     },4000);
 
 }
+
+// =========================
+// ACTIVE NAVIGATION
+// =========================
+
+const sections = document.querySelectorAll("section");
+const navItems = document.querySelectorAll(".nav-links a");
+
+window.addEventListener("scroll", () => {
+
+    let current = "";
+
+    sections.forEach(section => {
+
+        const sectionTop = section.offsetTop - 120;
+        const sectionHeight = section.offsetHeight;
+
+        if (window.scrollY >= sectionTop &&
+            window.scrollY < sectionTop + sectionHeight) {
+
+            current = section.getAttribute("id");
+        }
+
+    });
+
+    navItems.forEach(link => {
+
+        link.classList.remove("active");
+
+        if (link.getAttribute("href") === "#" + current) {
+
+            link.classList.add("active");
+
+        }
+
+    });
+
+});
+
+// =========================
+// NAVBAR SCROLL EFFECT
+// =========================
+
+const header = document.querySelector("header");
+
+window.addEventListener("scroll", () => {
+
+    if (window.scrollY > 50) {
+
+        header.style.boxShadow =
+            "0 8px 30px rgba(0,0,0,.18)";
+
+        header.style.background =
+            "rgba(0,59,115,.88)";
+
+    } else {
+
+        header.style.boxShadow = "none";
+
+        header.style.background =
+            "rgba(0,59,115,.82)";
+
+    }
+
+});

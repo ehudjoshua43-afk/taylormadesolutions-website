@@ -595,3 +595,98 @@ header{
     transform:translateY(-2px);
 
 }
+
+/* =========================
+   Dashboard Statistics
+========================= */
+
+.dashboard-section{
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:15px;
+
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+
+}
+
+
+.dashboard-section h2{
+
+    color:#003b73;
+
+    margin-bottom:25px;
+
+}
+
+
+.stats-container{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+    gap:25px;
+
+}
+
+
+.stat-card{
+
+    background:#f8fbff;
+
+    padding:25px;
+
+    border-radius:15px;
+
+    text-align:center;
+
+    border:1px solid #e6eef7;
+
+    transition:.3s;
+
+}
+
+
+.stat-card:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 10px 25px rgba(0,0,0,.12);
+
+}
+
+
+.stat-card i{
+
+    font-size:35px;
+
+    color:#003b73;
+
+    margin-bottom:15px;
+
+}
+
+
+.stat-card h3{
+
+    color:#555;
+
+    font-size:16px;
+
+    margin-bottom:10px;
+
+}
+
+
+.stat-card p{
+
+    font-size:35px;
+
+    font-weight:700;
+
+    color:#ffb703;
+
+}
